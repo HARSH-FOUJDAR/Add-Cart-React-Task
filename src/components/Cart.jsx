@@ -2,7 +2,7 @@ import React from "react";
 import { useCart } from "./CartContext";
 import { ToastContainer, toast } from "react-toastify";
 import { FaPlus, FaMinus, FaTrash } from "react-icons/fa6";
-
+import { NavLink } from "react-router-dom";
 const Cart = () => {
   const { cartItems, removeFromCart, clearCart, addToCart } = useCart();
 
@@ -99,9 +99,12 @@ const Cart = () => {
                 Shipping and taxes calculated at checkout.
               </p>
             </div>
-            <button className="mt-6 bg-yellow-500 text-black px-6 py-3 rounded font-semibold hover:bg-yellow-400 transition">
-              Proceed to Checkout
-            </button>
+            <NavLink to="/buynow">
+              <button className="mt-6 bg-yellow-500 text-black px-6 py-3 rounded font-semibold hover:bg-yellow-400 transition">
+                Proceed to Checkout
+              </button>
+            </NavLink>
+
           </div>
         </div>
       )}
