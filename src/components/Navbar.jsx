@@ -21,7 +21,7 @@ const Navbar = () => {
               to="/Home"
               className="italic text-[#FFE500] font-semibold text-3xl hidden sm:block"
             >
-              Explore
+              Harsh
             </NavLink>
             <span className="text-white font-bold text-3xl italic">Plus</span>
           </div>

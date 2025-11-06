@@ -1,17 +1,18 @@
 import React, { useState } from "react";
-import { useParams, useNavigate } from "react-router-dom";
+import { useParams, useNavigate, NavLink } from "react-router-dom";
 import Productlist from "./data";
+import { useCart } from "./CartContext";
 import { FaPlus, FaMinus } from "react-icons/fa6";
 import CustomerReviews from "./CustomerReviews";
 import Footer from "./Footer";
 import "bootstrap/dist/css/bootstrap.css";
 import { ToastContainer, toast } from "react-toastify";
-import { NavLink } from "react-router-dom";
 
 const ProductDetail = () => {
   const [count, setCount] = useState(1);
   const { id } = useParams();
   const navigate = useNavigate();
+  const { addToCart } = useCart();
 
   const product = Productlist.find((p) => p.id === parseInt(id));
 
@@ -30,11 +31,9 @@ const ProductDetail = () => {
   };
 
   const handleAddToCart = () => {
-    const cartData = {
-      ...product,
-      quantity: count,
-    };
-    navigate("/cart", { state: cartData });
+    addToCart({ ...product, quantity: count });
+    toast.success("Product added to cart!");
+    navigate("/cart");
   };
 
   return (
