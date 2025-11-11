@@ -1,10 +1,24 @@
 import React from "react";
 
 const Login = () => {
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    const email = e.target.email.value;
+    const password = e.target.password.value;
+
+    if (email && password) {
+      // Save fake auth token
+      localStorage.setItem("token", "abc123");
+      window.location.href = "/dashboard";
+    } else {
+      alert("Please fill in both fields");
+    }
+  };
+
   return (
     <div className="min-h-screen flex items-center justify-center bg-[#f1f3f6] p-4">
       <div className="flex bg-white rounded-md shadow-lg w-full max-w-4xl overflow-hidden">
-        {/* Left Blue Section */}
+        {/* Left Section */}
         <div className="hidden md:flex flex-col justify-center items-start bg-[#2874f0] text-white w-1/2 p-10">
           <h1 className="text-3xl font-bold mb-4">Login</h1>
           <p className="text-sm leading-relaxed">
@@ -17,11 +31,12 @@ const Login = () => {
           />
         </div>
 
-        {/* Right White Login Form */}
-        <div className="flex flex-col  font-semibold justify-center w-full md:w-1/2 p-8">
-          <form className="space-y-6">
+        {/* Right Section */}
+        <div className="flex flex-col font-semibold justify-center w-full md:w-1/2 p-8">
+          <form className="space-y-6" onSubmit={handleSubmit}>
             <div>
               <input
+                name="email"
                 type="text"
                 placeholder="Enter Email / Mobile number"
                 className="w-full border-b-2 border-gray-400 focus:border-[#2874f0] outline-none py-2"
@@ -30,6 +45,7 @@ const Login = () => {
 
             <div>
               <input
+                name="password"
                 type="password"
                 placeholder="Enter Password"
                 className="w-full border-b-2 border-gray-400 focus:border-[#2874f0] outline-none py-2"
@@ -54,9 +70,7 @@ const Login = () => {
               Login
             </button>
 
-            <div className="text-center text-sm text-gray-500">
-              OR
-            </div>
+            <div className="text-center text-sm text-gray-500">OR</div>
 
             <button
               type="button"
